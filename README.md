@@ -1,10 +1,14 @@
 # expo-native-variants
 
-Generate every native app variant in one Expo prebuild. Switch between development, preview, and production in Xcode or Android Studio while keeping `ios/` and `android/` generated and ignored by Git.
+Generate Xcode schemes and Android product flavors in one Expo prebuild. Install staging and production side by side, then switch between them in Xcode or Android Studio. You can keep `ios/` and `android/` out of Git.
+
+If you choose one variant per build and can regenerate the native projects when you switch, use [Expo's app variants guide](https://docs.expo.dev/build-reference/variants/). Use this plugin when you want all variants available in the same generated native projects.
 
 Stable releases use the npm `latest` tag, while prereleases use `next`.
 
-This community-maintained package targets Expo SDK 57 and 58. It is an early release for the standard Expo native templates with one iOS application target, optional explicitly configured iOS extension targets, and one Android flavor dimension. See [compatibility](#compatibility) before adding it to an existing app.
+This community-maintained package targets Expo SDK 57 and 58. It is an early release for the standard Expo native templates with one iOS application target, optional explicitly configured iOS extension targets, and one Android flavor dimension. EAS cloud builds are [experimental](#experimental-eas-configuration). See [compatibility](#compatibility) before adding it to an existing app.
+
+Try the [standalone staging and production example](https://github.com/chrispader/expo-native-variants/tree/main/examples/with-native-variants).
 
 See the [validation record](./VALIDATION.md) for tested toolchain versions and results.
 Contributors should follow the [pull request and commit conventions](./CONTRIBUTING.md).
@@ -38,7 +42,7 @@ export default {
 Run Expo prebuild, then open the generated native projects. Native dependencies and configuration changes require another prebuild. Selecting an existing variant does not.
 
 ```sh
-expo prebuild --clean
+npx expo prebuild
 ```
 
 | Variant | Xcode scheme | Xcode configurations | Android variants |
@@ -46,6 +50,15 @@ expo prebuild --clean
 | development | `MyApp-Development` | `Debug-Development`, `Release-Development` | `developmentDebug`, `developmentRelease` |
 | preview | `MyApp-Preview` | `Debug-Preview`, `Release-Preview` | `previewDebug`, `previewRelease` |
 | production | `MyApp-Production` | `Debug-Production`, `Release-Production` | `productionDebug`, `productionRelease` |
+
+From the app directory, list the shared iOS schemes and the identifiers in the generated Android flavors:
+
+```sh
+find ios -path '*/xcshareddata/xcschemes/MyApp-*.xcscheme'
+grep -F 'applicationId(' android/app/build.gradle
+```
+
+For the config above, expect all three scheme names in the table and all three application IDs from the variant map.
 
 Choose a scheme in the iOS workspace or a build variant in Android Studio. Every variant supports debug and release builds. A debug build and a release build of the same variant share an identifier, so installing one replaces the other.
 
