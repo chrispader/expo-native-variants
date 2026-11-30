@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.6.1](https://github.com/chrispader/expo-native-variants/compare/v0.6.0...v0.6.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **android:** resolve expo-constants from the Expo installation ([#34](https://github.com/chrispader/expo-native-variants/issues/34)) ([44e5e96](https://github.com/chrispader/expo-native-variants/commit/44e5e96031db627f4bd52bde8b05655fb672242d))
+* describe generated Xcode schemes and Android product flavors on npm ([669c2cf](https://github.com/chrispader/expo-native-variants/commit/669c2cf23f1fb53835d7c61495bd025e34218cfd))
+* describe generated Xcode schemes and Android product flavors on npm ([a87f80e](https://github.com/chrispader/expo-native-variants/commit/a87f80eda9072d2c2e8f17ef0a47aeae206e78bc))
+
 ## [0.6.0](https://github.com/chrispader/expo-native-variants/compare/v0.5.0...v0.6.0) (2026-11-10)
 
 
