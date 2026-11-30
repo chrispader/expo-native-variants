@@ -171,7 +171,6 @@ async function createConsumer(): Promise<string> {
   await Promise.all([
     linkDependency(nodeModules, '@bacons/apple-targets'),
     linkDependency(nodeModules, '@expo/image-utils'),
-    linkDependency(nodeModules, 'expo-constants'),
     linkDependency(nodeModules, 'expo'),
     linkDependency(nodeModules, 'react'),
     linkDependency(nodeModules, 'react-native'),

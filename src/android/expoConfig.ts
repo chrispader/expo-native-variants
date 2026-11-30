@@ -1,7 +1,12 @@
 import type {NormalizedNativeVariantsOptions} from '../options';
 
-export const EXPO_CONFIG_COMMAND =
-  "require(require('path').join(require('path').dirname(require.resolve('expo-constants/package.json', { paths: [process.argv[2]] })), 'scripts/getAppConfig.js'))";
+export const EXPO_CONFIG_COMMAND = [
+  "const path = require('node:path');",
+  "const appRoot = process.argv[2];",
+  "const expoRoot = path.dirname(require.resolve('expo/package.json', { paths: [appRoot] }));",
+  "const constants = require.resolve('expo-constants/package.json', { paths: [appRoot, expoRoot] });",
+  "require(path.join(path.dirname(constants), 'scripts/getAppConfig.js'));",
+].join(' ');
 
 /**
  * App assets override expo-constants' shared library asset for each variant. The
