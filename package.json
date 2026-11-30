@@ -2,7 +2,16 @@
   "name": "expo-native-variants",
   "version": "0.6.0",
   "packageManager": "bun@1.3.1",
-  "description": "Generate multiple native Expo variants in one prebuild.",
+  "description": "Expo config plugin that generates Xcode schemes and Android product flavors for development, staging, and production in one prebuild.",
+  "keywords": [
+    "expo",
+    "react-native",
+    "expo-config-plugin",
+    "expo-prebuild",
+    "app-variants",
+    "xcode-schemes",
+    "android-product-flavors"
+  ],
   "author": "Christoph Pader",
   "license": "MIT",
   "homepage": "https://github.com/chrispader/expo-native-variants#readme",
